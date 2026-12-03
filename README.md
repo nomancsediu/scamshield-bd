@@ -108,7 +108,7 @@ Raw data files are not stored in this repository. See each source for its licenc
   <tr><td>Member 1</td><td>—</td><td>Problem, dataset and research</td></tr>
   <tr><td>Member 2</td><td>—</td><td>EDA and preprocessing</td></tr>
   <tr><td>Member 3</td><td>—</td><td>Model development</td></tr>
-  <tr><td>Member 4</td><td>—</td><td>Tuning, evaluation and explainability</td></tr>
+  <tr><td>Sajib Hasan</td><td>232-15-619</td><td>Tuning, evaluation and explainability</td></tr>
   <tr><td>Member 5</td><td>—</td><td>FastAPI app and integration</td></tr>
 </table>
 
