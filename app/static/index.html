@@ -41,42 +41,48 @@
       </ul>
     </header>
 
-    <main class="card">
-      <label for="message">SMS message</label>
-      <textarea id="message" rows="5"
-        placeholder="Example: অভিনন্দন... টাকা বোনাস পেতে কল করুন"></textarea>
+    <div class="layout">
+      <main class="card checker-card">
+        <label for="message">SMS message</label>
+        <textarea id="message" rows="4"
+          placeholder="Example: অভিনন্দন... টাকা বোনাস পেতে কল করুন"></textarea>
 
-      <div class="examples">
-        <span class="examples-label">Try korun:</span>
-        <button type="button" class="chip-btn"
-          data-example="আমি ভুল করে আপনার নম্বরে ১০০০০ টাকা পাঠিয়ে দিয়েছি, অনুগ্রহ করে ফেরত পাঠান">Scam example</button>
-        <button type="button" class="chip-btn"
-          data-example="30GB মাত্র ২৯৯ টাকায়, ৩০ দিন মেয়াদ। কিনতে ডায়াল করুন">Promotional example</button>
-        <button type="button" class="chip-btn"
-          data-example="আমি বাসায় পৌঁছে গেছি, পরে কল দিচ্ছি।">Normal example</button>
-      </div>
+        <div class="examples">
+          <span class="examples-label">Try korun:</span>
+          <button type="button" class="chip-btn"
+            data-example="আমি ভুল করে আপনার নম্বরে ১০০০০ টাকা পাঠিয়ে দিয়েছি, অনুগ্রহ করে ফেরত পাঠান">Scam example</button>
+          <button type="button" class="chip-btn"
+            data-example="30GB মাত্র ২৯৯ টাকায়, ৩০ দিন মেয়াদ। কিনতে ডায়াল করুন">Promotional example</button>
+          <button type="button" class="chip-btn"
+            data-example="আমি বাসায় পৌঁছে গেছি, পরে কল দিচ্ছি।">Normal example</button>
+        </div>
 
-      <button id="checkBtn" class="btn-primary" type="button">Check korun</button>
+        <button id="checkBtn" class="btn-primary" type="button">Check korun</button>
 
-      <p id="error" class="error" hidden></p>
+        <p id="error" class="error" hidden></p>
+      </main>
 
-      <section id="result" hidden>
-        <h2 id="resultLabel" class="result-label"></h2>
+      <section id="result" class="card result-card" aria-live="polite">
+        <h2 id="resultLabel" class="result-label result-placeholder">Result ekhane asbe</h2>
 
         <div class="confidence-bar">
           <div id="confidenceFill"></div>
         </div>
-        <p id="confidenceText" class="confidence-text"></p>
+        <p id="confidenceText" class="confidence-text">Message check korle confidence ekhane dekha jabe.</p>
 
-        <div id="probabilities"></div>
+        <div id="probabilities">
+          <div class="prob-row"><span>Normal</span><span>—</span></div>
+          <div class="prob-row"><span>Promotional</span><span>—</span></div>
+          <div class="prob-row"><span>Scam</span><span>—</span></div>
+        </div>
 
         <h3 class="result-title">Model kon word gula dekhe bollo</h3>
-        <p id="highlighted" class="highlighted"></p>
+        <p id="highlighted" class="highlighted">Highlighted word gula ekhane dekhabe.</p>
         <ul id="topWords" class="top-words"></ul>
 
         <p id="safetyTip" class="safety-tip" hidden></p>
       </section>
-    </main>
+    </div>
 
     <footer class="foot">
       <span>CSE431 Machine Learning</span>
