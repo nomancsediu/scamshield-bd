@@ -208,7 +208,4 @@ Charts: `reports/lime_example_scam.png`, `reports/coef_top_features.png`, `repor
 
 **Team Semicolons**, CSE431 Machine Learning, Fall 2026, Daffodil International University.
 
-- Sajib Hasan (232-15-619): tuning, evaluation and explainability
-- Other contributors: see the commit history on GitHub
-
 Proposal: `docs/ScamShield BD Project Proposal (CSE431) .pdf`. Working notes for agents: `AGENTS.md`.
