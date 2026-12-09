@@ -4,39 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ScamShield BD</title>
+  <meta name="theme-color" content="#0b0c0b">
+  <script>
+    // Page load er age theme apply kori, jate flash na ashe.
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {}
+  </script>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main class="card">
-    <h1>ScamShield BD</h1>
-    <p class="subtitle">Bangla SMS ta ekhene paste korun. Model bolbe message ta
-       Scam, Promotional, naki Normal — ar kon word gula dekhe bollo.</p>
+  <div class="page">
 
-    <label for="message">SMS message</label>
-    <textarea id="message" rows="5"
-      placeholder="Example: অভিনন্দন... টাকা বোনাস পেতে কল করুন"></textarea>
+    <header class="hero">
+      <button id="themeToggle" class="theme-toggle" type="button"
+              aria-label="Dark theme on/off koro">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path>
+        </svg>
+      </button>
 
-    <button id="checkBtn" type="button">Check korun</button>
+      <p class="eyebrow"><span class="live-dot"></span>Model ready &middot; Bangla SMS classifier</p>
+      <h1>ScamShield BD</h1>
+      <p class="hero-sub">Bangla SMS ta paste korun. Model bolbe message ta
+         Scam, Promotional, naki Normal — ar keno bollo, highlighted word shoho.</p>
 
-    <p id="error" class="error" hidden></p>
+      <ul class="class-chips" aria-label="Classes">
+        <li>Scam</li>
+        <li>Promotional</li>
+        <li>Normal</li>
+      </ul>
+    </header>
 
-    <section id="result" hidden>
-      <h2 id="resultLabel"></h2>
+    <main class="card">
+      <label for="message">SMS message</label>
+      <textarea id="message" rows="5"
+        placeholder="Example: অভিনন্দন... টাকা বোনাস পেতে কল করুন"></textarea>
 
-      <div class="confidence-bar">
-        <div id="confidenceFill"></div>
+      <div class="examples">
+        <span class="examples-label">Try korun:</span>
+        <button type="button" class="chip-btn"
+          data-example="আমি ভুল করে আপনার নম্বরে ১০০০০ টাকা পাঠিয়ে দিয়েছি, অনুগ্রহ করে ফেরত পাঠান">Scam example</button>
+        <button type="button" class="chip-btn"
+          data-example="30GB মাত্র ২৯৯ টাকায়, ৩০ দিন মেয়াদ। কিনতে ডায়াল করুন">Promotional example</button>
+        <button type="button" class="chip-btn"
+          data-example="আমি বাসায় পৌঁছে গেছি, পরে কল দিচ্ছি।">Normal example</button>
       </div>
-      <p id="confidenceText"></p>
 
-      <div id="probabilities"></div>
+      <button id="checkBtn" class="btn-primary" type="button">Check korun</button>
 
-      <h3>Model kon word gula dekhe bollo</h3>
-      <p id="highlighted"></p>
-      <ul id="topWords"></ul>
+      <p id="error" class="error" hidden></p>
 
-      <p id="safetyTip" class="safety-tip" hidden></p>
-    </section>
-  </main>
+      <section id="result" hidden>
+        <h2 id="resultLabel" class="result-label"></h2>
+
+        <div class="confidence-bar">
+          <div id="confidenceFill"></div>
+        </div>
+        <p id="confidenceText" class="confidence-text"></p>
+
+        <div id="probabilities"></div>
+
+        <h3 class="result-title">Model kon word gula dekhe bollo</h3>
+        <p id="highlighted" class="highlighted"></p>
+        <ul id="topWords" class="top-words"></ul>
+
+        <p id="safetyTip" class="safety-tip" hidden></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>CSE431 Machine Learning</span>
+      <span>Daffodil International University</span>
+      <span>Explainable AI &middot; LIME + SHAP</span>
+    </footer>
+
+  </div>
 
   <script src="/static/app.js" defer></script>
 </body>

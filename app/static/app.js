@@ -14,6 +14,25 @@ const highlightedBox = document.getElementById("highlighted");
 const topWordsList = document.getElementById("topWords");
 const safetyTip = document.getElementById("safetyTip");
 
+// Theme toggle: light ar dark er moddhe bodlai
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.addEventListener("click", () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nextTheme;
+  try {
+    localStorage.setItem("theme", nextTheme);
+  } catch (error) {}
+});
+
+// Example chip e click korle oi message ta box e boshe jay
+document.querySelectorAll("[data-example]").forEach((button) => {
+  button.addEventListener("click", () => {
+    messageInput.value = button.dataset.example;
+    messageInput.focus();
+  });
+});
+
 function showError(message) {
   errorBox.textContent = message;
   errorBox.hidden = false;
@@ -103,6 +122,8 @@ async function checkMessage() {
     const data = await response.json();
 
     resultLabel.textContent = data.label;
+    resultLabel.className =
+      "result-label result-" + data.label.toLowerCase();
     confidenceText.textContent =
       "Confidence: " + (data.confidence * 100).toFixed(1) + "%";
     confidenceFill.style.width = Math.round(data.confidence * 100) + "%";
