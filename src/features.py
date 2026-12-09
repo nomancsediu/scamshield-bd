@@ -70,8 +70,13 @@ class HandmadeFeatures(BaseEstimator, TransformerMixin):
         return np.array(rows, dtype=float)
 
 
-def build_pipeline() -> Pipeline:
-    """Raw Bangla text nebe, number er matrix dibe. Ekta Pipeline."""
+def build_pipeline(max_features: int | None = None) -> Pipeline:
+    """Raw Bangla text nebe, number er matrix dibe. Ekta Pipeline.
+
+    max_features dile word ar char TF-IDF duitar-i sobcheye beshi
+    guruttopurno (frequency) word/char-feature rakha hoy. Speed er
+    jonno train.py te eta use kora hoy.
+    """
     word_branch = Pipeline(
         [
             ("normalize", TextNormalizer()),
@@ -80,6 +85,7 @@ def build_pipeline() -> Pipeline:
                 TfidfVectorizer(
                     ngram_range=(1, 2),
                     token_pattern=r"\S+",
+                    max_features=max_features,
                 ),
             ),
         ]
@@ -90,7 +96,11 @@ def build_pipeline() -> Pipeline:
             ("normalize", TextNormalizer()),
             (
                 "tfidf",
-                TfidfVectorizer(analyzer="char", ngram_range=(2, 5)),
+                TfidfVectorizer(
+                    analyzer="char",
+                    ngram_range=(2, 5),
+                    max_features=max_features,
+                ),
             ),
         ]
     )
