@@ -20,7 +20,7 @@
   --warn-soft: #fdf0dd;
   --bad-soft: #faebeb;
   --soft-btn: #ebebeb;
-  --sans: "Inter Tight", "Noto Sans Bengali", ui-sans-serif, system-ui,
+  --sans: "Onest", "Noto Sans Bengali", ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", "Noto Sans Bengali", ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -175,9 +175,9 @@ ul {
 }
 
 .wordmark {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   white-space: nowrap;
 }
 
@@ -250,11 +250,11 @@ ul {
 }
 
 .hero-h1 {
-  max-width: 20ch;
-  font-size: clamp(1.6rem, 3vw, 2.45rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 3.3vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -264,6 +264,8 @@ ul {
   padding: 0.02em 0.16em;
   background: var(--brand);
   color: var(--brand-ink);
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--text);
   animation: hl-in 0.7s var(--ease) 0.2s both;
 }
 
@@ -291,9 +293,10 @@ ul {
   margin-top: 14px;
   font-family: var(--mono);
   font-size: 11.5px;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .class-chips li {
@@ -353,7 +356,7 @@ ul {
   align-items: center;
   gap: 8px;
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .panel-label::before {
@@ -387,9 +390,10 @@ ul {
   margin-bottom: 7px;
   font-family: var(--mono);
   font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text);
 }
 
 textarea {
@@ -456,23 +460,32 @@ textarea:focus {
   padding: 0 18px;
   border: 1px solid var(--text);
   border-radius: 0;
-  font-size: 14.5px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
   touch-action: manipulation;
-  transition: background-color 0.15s var(--ease), color 0.15s, border-color 0.15s;
+  transition: background-color 0.15s var(--ease), color 0.15s,
+    border-color 0.15s, box-shadow 0.15s var(--ease), transform 0.1s var(--ease);
 }
 
 .btn-ink {
   background: var(--text);
   color: var(--bg);
+  box-shadow: 4px 4px 0 var(--brand);
 }
 
 .btn-ink:hover {
   background: var(--brand);
   color: var(--brand-ink);
-  border-color: var(--brand);
+  border-color: var(--brand-ink);
+  box-shadow: 4px 4px 0 var(--text);
+}
+
+.btn-ink:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--text);
 }
 
 .btn:active {
@@ -513,11 +526,11 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  min-height: 30px;
-  padding: 3px 10px;
+  min-height: 32px;
+  padding: 4px 11px;
   border: 1px solid var(--line-strong);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--muted);
 }
@@ -576,8 +589,19 @@ textarea:focus {
   border-bottom: 1px dashed var(--line);
   font-family: var(--mono);
   font-size: 11.5px;
+  font-weight: 500;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+.prob-row.is-top {
+  background: color-mix(in srgb, var(--brand) 30%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prob-row.is-top .prob-fill {
+  background: var(--brand-ink);
 }
 
 .prob-row > span:last-child {
@@ -601,11 +625,11 @@ textarea:focus {
 .result-title {
   margin: 16px 0 7px;
   font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .highlighted {
@@ -618,7 +642,7 @@ mark {
   padding: 0 3px;
   background: var(--brand);
   color: var(--brand-ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .top-words {
@@ -634,7 +658,7 @@ mark {
   background: var(--shade);
   font-family: var(--mono);
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -656,7 +680,7 @@ mark {
   background: var(--bad-soft);
   color: var(--bad);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -666,26 +690,36 @@ mark {
   flex: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
   padding: 8px 0 2px;
   border-top: 1px solid var(--line);
   font-family: var(--mono);
   font-size: 10px;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--faint);
+  text-align: center;
 }
 
-.foot a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid var(--line-strong);
-  transition: color 0.15s, border-color 0.15s;
+.gh-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
-.foot a:hover {
-  color: var(--text);
-  border-color: var(--text);
+.gh-link:hover {
+  color: var(--brand-ink);
+  background: var(--brand);
+  border-color: var(--brand);
 }
 
 /* ---------- Tablet ar mobile ---------- */
@@ -875,6 +909,7 @@ mark {
     background: var(--text);
     color: var(--bg);
     border-color: var(--text);
+    box-shadow: 4px 4px 0 var(--brand);
   }
 
   .chip-btn:hover {

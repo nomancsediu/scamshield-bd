@@ -77,10 +77,12 @@ function showHighlighted(text, topWords) {
 
 function showProbabilities(probabilities) {
   probabilitiesBox.textContent = "";
+  const topValue = Math.max(...Object.values(probabilities));
 
   for (const [label, value] of Object.entries(probabilities)) {
     const row = document.createElement("div");
-    row.className = "prob-row";
+    row.className =
+      value === topValue ? "prob-row is-top" : "prob-row";
 
     const name = document.createElement("span");
     name.textContent = label;
