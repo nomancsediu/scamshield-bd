@@ -2,8 +2,9 @@
 <html lang="bn">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ScamShield BD</title>
+  <meta name="description" content="Bangla SMS classifier: Scam, Promotional ba Normal. Kon word dekhe model ei siddhanto nilo, setao dekhay.">
   <meta name="theme-color" content="#0b0c0b">
   <script>
     // Page load er age theme apply kori, jate flash na ashe.
@@ -43,7 +44,7 @@
             <li>Normal</li>
           </ul>
           <button id="themeToggle" class="theme-toggle" type="button"
-                  aria-label="Toggle dark theme">
+                  aria-label="Toggle dark theme" aria-pressed="false">
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"
                  fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round">
@@ -54,7 +55,7 @@
       </div>
 
       <p class="hero-sub">Paste a Bangla SMS. The model will tell you whether it is
-         Scam, Promotional, or Normal — and why, with highlighted words.</p>
+         Scam, Promotional, or Normal. And why, with highlighted words.</p>
     </header>
 
     <div class="layout">
@@ -93,9 +94,9 @@
         <p id="confidenceText" class="confidence-text">Confidence will appear here after you check a message.</p>
 
         <div id="probabilities">
-          <div class="prob-row"><span>Normal</span><span class="prob-track"><span class="prob-fill"></span></span><span>—</span></div>
-          <div class="prob-row"><span>Promotional</span><span class="prob-track"><span class="prob-fill"></span></span><span>—</span></div>
-          <div class="prob-row"><span>Scam</span><span class="prob-track"><span class="prob-fill"></span></span><span>—</span></div>
+          <div class="prob-row"><span>Normal</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
+          <div class="prob-row"><span>Promotional</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
+          <div class="prob-row"><span>Scam</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
         </div>
 
         <h3 class="result-title">Words the model used</h3>

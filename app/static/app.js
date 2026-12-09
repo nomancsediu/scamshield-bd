@@ -16,14 +16,23 @@ const safetyTip = document.getElementById("safetyTip");
 
 // Theme toggle: light ar dark er moddhe bodlai
 const themeToggle = document.getElementById("themeToggle");
+
+function syncThemeButton() {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
 themeToggle.addEventListener("click", () => {
   const nextTheme =
     document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = nextTheme;
+  syncThemeButton();
   try {
     localStorage.setItem("theme", nextTheme);
   } catch (error) {}
 });
+
+syncThemeButton();
 
 // Example chip e click korle oi message ta box e boshe jay
 document.querySelectorAll("[data-example]").forEach((button) => {
@@ -116,6 +125,7 @@ async function checkMessage() {
 
   hideError();
   checkBtn.disabled = true;
+  checkBtn.setAttribute("aria-busy", "true");
   checkBtn.textContent = "Checking...";
 
   try {
@@ -156,6 +166,7 @@ async function checkMessage() {
     showError("Could not connect to the server.");
   } finally {
     checkBtn.disabled = false;
+    checkBtn.removeAttribute("aria-busy");
     checkBtn.textContent = "Check";
   }
 }
