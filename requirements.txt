@@ -12,3 +12,4 @@ uvicorn
 pydantic
 joblib
 jupyter
+pytest
