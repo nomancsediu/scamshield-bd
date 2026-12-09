@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ScamShield BD</title>
-  <meta name="description" content="Bangla SMS classifier: Scam, Promotional ba Normal. Kon word dekhe model ei siddhanto nilo, setao dekhay.">
-  <meta name="theme-color" content="#0b0c0b">
+  <meta name="description" content="Bangla SMS classifier: Scam, Promotional or Normal. See which words decided it.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
   <script>
-    // Page load er age theme apply kori, jate flash na ashe.
+    // Apply the saved theme before first paint so the page never flashes.
     try {
       var savedTheme = localStorage.getItem("theme");
       if (savedTheme === "light" || savedTheme === "dark") {
@@ -15,102 +16,121 @@
       }
     } catch (error) {}
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <div class="page">
 
-    <header class="hero">
-      <div class="hero-top">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
-                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                 stroke-linejoin="round">
-              <path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3Z"></path>
-              <path d="m9 11.5 2 2 4-4"></path>
-            </svg>
-          </span>
-          <div>
-            <p class="eyebrow"><span class="live-dot"></span>Model ready &middot; Bangla SMS classification</p>
-            <h1>ScamShield BD</h1>
-          </div>
-        </div>
+    <header class="lnav">
+      <div class="lnav-inner">
+        <span class="lnav-brand">
+          <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M16 3 27 7.5v7.2c0 6.3-4.5 10.9-11 13.3-6.5-2.4-11-7-11-13.3V7.5L16 3Z"
+                  fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path>
+            <path d="m11 15.5 3.2 3.2 6.3-6.3" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle class="logo-dot" cx="16" cy="24" r="1.6" fill="currentColor"></circle>
+          </svg>
+          <span class="wordmark">ScamShield<span class="wordmark-dim"> BD</span></span>
+        </span>
 
-        <div class="hero-right">
-          <ul class="class-chips" aria-label="Classes">
-            <li>Scam</li>
-            <li>Promotional</li>
-            <li>Normal</li>
-          </ul>
-          <button id="themeToggle" class="theme-toggle" type="button"
+        <div class="lnav-right">
+          <span class="mono-tag">BN-SMS / 3-class</span>
+          <button id="themeToggle" class="icon-btn" type="button"
                   aria-label="Toggle dark theme" aria-pressed="false">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"
-                 fill="none" stroke="currentColor" stroke-width="2"
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
                  stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path>
             </svg>
           </button>
         </div>
       </div>
-
-      <p class="hero-sub">Paste a Bangla SMS. The model will tell you whether it is
-         Scam, Promotional, or Normal. And why, with highlighted words.</p>
     </header>
 
-    <div class="layout">
-      <main class="card checker-card">
-        <label for="message">SMS message</label>
-        <textarea id="message" rows="4"
-          placeholder="Example: অভিনন্দন... টাকা বোনাস পেতে কল করুন"></textarea>
+    <div class="label-row">
+      <span class="label-tick"></span>
+      <span>Model ready</span>
+      <span>BTTC trained</span>
+      <span>Explainable output</span>
+    </div>
 
-        <div class="examples">
-          <span class="examples-label">Try an example:</span>
-          <button type="button" class="chip-btn"
-            data-example="আমি ভুল করে আপনার নম্বরে ১০০০০ টাকা পাঠিয়ে দিয়েছি, অনুগ্রহ করে ফেরত পাঠান">Scam example</button>
-          <button type="button" class="chip-btn"
-            data-example="30GB মাত্র ২৯৯ টাকায়, ৩০ দিন মেয়াদ। কিনতে ডায়াল করুন">Promotional example</button>
-          <button type="button" class="chip-btn"
-            data-example="আমি বাসায় পৌঁছে গেছি, পরে কল দিচ্ছি।">Normal example</button>
+    <section class="hero">
+      <h1 class="hero-h1">Know a <span class="hl-box">scam</span> SMS before you act.</h1>
+      <p class="hero-sub">Paste a Bangla message. The model labels it Scam,
+         Promotional or Normal, and shows which words decided it.</p>
+      <ul class="class-chips" aria-label="Classes">
+        <li><span class="sq sq-bad"></span>Scam</li>
+        <li><span class="sq sq-warn"></span>Promotional</li>
+        <li><span class="sq sq-ok"></span>Normal</li>
+      </ul>
+    </section>
+
+    <div class="layout">
+      <main class="panel checker-card">
+        <div class="panel-head">
+          <span class="panel-label">Input</span>
+          <span class="panel-note">Bangla text</span>
         </div>
 
-        <button id="checkBtn" class="btn-primary" type="button">Check</button>
+        <div class="panel-body">
+          <label class="field-label" for="message">SMS message</label>
+          <textarea id="message" rows="4"
+            placeholder="Example: অভিনন্দন... টাকা বোনাস পেতে কল করুন"></textarea>
 
-        <p id="error" class="error" hidden></p>
+          <div class="examples">
+            <button type="button" class="chip-btn"
+              data-example="আমি ভুল করে আপনার নম্বরে ১০০০০ টাকা পাঠিয়ে দিয়েছি, অনুগ্রহ করে ফেরত পাঠান">Scam</button>
+            <button type="button" class="chip-btn"
+              data-example="30GB মাত্র ২৯৯ টাকায়, ৩০ দিন মেয়াদ। কিনতে ডায়াল করুন">Promotional</button>
+            <button type="button" class="chip-btn"
+              data-example="আমি বাসায় পৌঁছে গেছি, পরে কল দিচ্ছি।">Normal</button>
+          </div>
 
-        <ol class="steps" aria-label="How it works">
-          <li><span>01</span> Paste SMS</li>
-          <li><span>02</span> Run check</li>
-          <li><span>03</span> See highlighted words</li>
-        </ol>
+          <button id="checkBtn" class="btn btn-ink" type="button">Check message</button>
+
+          <p id="error" class="error" hidden></p>
+
+          <p class="hint">01 paste &nbsp; 02 check &nbsp; 03 read the highlight</p>
+        </div>
       </main>
 
-      <section id="result" class="card result-card" aria-live="polite">
-        <h2 id="resultLabel" class="result-label result-placeholder">Result will appear here</h2>
-
-        <div class="confidence-bar">
-          <div id="confidenceFill"></div>
-        </div>
-        <p id="confidenceText" class="confidence-text">Confidence will appear here after you check a message.</p>
-
-        <div id="probabilities">
-          <div class="prob-row"><span>Normal</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
-          <div class="prob-row"><span>Promotional</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
-          <div class="prob-row"><span>Scam</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
+      <section id="result" class="panel result-card" aria-live="polite">
+        <div class="panel-head">
+          <span class="panel-label">Output</span>
+          <span class="panel-note">LIME explanation</span>
         </div>
 
-        <h3 class="result-title">Words the model used</h3>
-        <p id="highlighted" class="highlighted">Highlighted words will appear here.</p>
-        <ul id="topWords" class="top-words"></ul>
+        <div class="panel-body">
+          <h2 id="resultLabel" class="result-label">Result will appear here</h2>
 
-        <p id="safetyTip" class="safety-tip" hidden></p>
+          <div class="meter" aria-hidden="true">
+            <div id="confidenceFill"></div>
+          </div>
+          <p id="confidenceText" class="confidence-text">Confidence will appear here after you check a message.</p>
+
+          <div id="probabilities" class="prob-list">
+            <div class="prob-row"><span>Normal</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
+            <div class="prob-row"><span>Promotional</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
+            <div class="prob-row"><span>Scam</span><span class="prob-track"><span class="prob-fill"></span></span><span>0%</span></div>
+          </div>
+
+          <h3 class="result-title">Words the model used</h3>
+          <p id="highlighted" class="highlighted">Highlighted words will appear here.</p>
+          <ul id="topWords" class="top-words"></ul>
+
+          <p id="safetyTip" class="safety-tip" hidden></p>
+        </div>
       </section>
     </div>
 
     <footer class="foot">
       <span>CSE431 Machine Learning</span>
       <span>Daffodil International University</span>
-      <span>Explainable AI &middot; LIME + SHAP</span>
+      <span>LIME + SHAP</span>
     </footer>
 
   </div>
