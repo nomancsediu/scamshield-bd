@@ -14,7 +14,7 @@ Output:
   reports/model_comparison.png
   reports/confusion_matrices.png
 
-Run:  .venv/bin/python src/train.py
+Run:  .venv/bin/python -m src.train
 """
 
 import time

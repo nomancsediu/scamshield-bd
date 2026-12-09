@@ -1,0 +1,7 @@
+model,stage,cv_f1_macro,cv_folds,precision_macro,recall_macro,f1_macro,roc_auc_macro,scam_recall,best_params
+Logistic Regression,before,0.9335,5,0.9283,0.93,0.9291,0.9907,0.9268,baseline default
+Linear SVM,before,0.9299,5,0.9311,0.9321,0.9315,0.9893,0.9217,baseline default
+LightGBM,before,0.9331,5,0.9217,0.9248,0.9231,0.9898,0.9217,baseline default
+Logistic Regression,after,0.9314,3,0.9256,0.927,0.9263,0.9908,0.9192,"{'alpha': 0.5611516415334505, 'class_weight': None}"
+Linear SVM,after,0.9331,3,0.9248,0.9286,0.9264,0.9895,0.9343,"{'C': 0.17123447990096038, 'class_weight': 'balanced'}"
+LightGBM,after,0.9296,3,0.9268,0.9297,0.9281,0.9898,0.9293,"{'colsample_bytree': 0.749816047538945, 'learning_rate': 0.14507143064099162, 'max_depth': 7, 'min_child_samples': 17, 'n_estimators': 70, 'num_leaves': 53}"
