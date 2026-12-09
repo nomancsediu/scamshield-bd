@@ -1,18 +1,23 @@
-"""Load raw BTTC and BanglaBarta files from data/raw/ and map both to a
+"""Load raw BTTC and BanglaBarta CSVs from data/raw/ and map both to a
 common (text, label) schema with labels: Scam, Promotional, Normal.
+
+Raw CSVs in data/raw/ (extracted from the downloaded zips, kept there):
+  data/raw/bttc.csv         <- BTTC.csv inside the BTTC zip
+  data/raw/banglabarta.csv  <- csv inside the nested zip inside the
+                               BanglaBarta zip
 
 Column / label names below were taken from the actual files inspected
 in data/raw/ (no guessing). If a future file layout differs, this
 module raises instead of silently guessing column names.
 
-  BTTC (zip -> BTTC.csv)
+  BTTC (data/raw/bttc.csv)
     columns: Text, Text_Clean, Label, Source, Annotation_Process
     Label values: HAM (3904), PROMO (3695), SPAM (2684)  [10,283 rows]
     Mapping: HAM -> Normal, PROMO -> Promotional, SPAM -> Scam
     Text column used: "Text" (raw). "Text_Clean" is left for the
     preprocessing step, so no cleaning happens here.
 
-  BanglaBarta (zip -> nested zip -> csv)
+  BanglaBarta (data/raw/banglabarta.csv)
     columns: label, text
     label values: smish (924), promo (924), normal (924)  [2,772 rows]
     Mapping: smish -> Scam, promo -> Promotional, normal -> Normal
@@ -31,8 +36,6 @@ Run:  .venv/bin/python src/data.py
 
 from __future__ import annotations
 
-import io
-import zipfile
 from pathlib import Path
 
 import pandas as pd
@@ -40,6 +43,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
+
+BTTC_CSV = RAW_DIR / "bttc.csv"
+BANGLABARTA_CSV = RAW_DIR / "banglabarta.csv"
 
 COMMON_LABELS = {"Scam", "Promotional", "Normal"}
 
@@ -58,50 +64,14 @@ BANGLABARTA_LABEL_MAP = {
 }
 
 
-def _find_zip(raw_dir: Path, *needles: str) -> Path:
-    """Find a zip in raw_dir whose lowercase name contains all needles."""
-    candidates = sorted(p for p in raw_dir.glob("*.zip"))
-    for path in candidates:
-        if all(n.lower() in path.name.lower() for n in needles):
-            return path
-    raise FileNotFoundError(
-        f"No zip matching {needles!r} in {raw_dir}. "
-        f"Found: {[p.name for p in candidates]}"
-    )
-
-
-def _read_csv_from_zip(zip_path: Path, *needles: str) -> pd.DataFrame:
-    """Read the single CSV inside a zip (name must contain needles).
-
-    Handles a nested zip by recursing one level (BanglaBarta zip
-    contains another zip containing the CSV).
-    """
-    with zipfile.ZipFile(zip_path) as zf:
-        names = zf.namelist()
-        csv_names = [
-            n for n in names
-            if n.lower().endswith(".csv")
-            and all(s.lower() in n.lower() for s in needles)
-        ]
-        if csv_names:
-            return pd.read_csv(
-                io.BytesIO(zf.read(csv_names[0])), encoding="utf-8-sig"
-            )
-        nested = [n for n in names if n.lower().endswith(".zip")]
-        if len(nested) == 1:
-            inner = io.BytesIO(zf.read(nested[0]))
-            with zipfile.ZipFile(inner) as izf:
-                inner_csv = [
-                    n for n in izf.namelist() if n.lower().endswith(".csv")
-                ]
-                if len(inner_csv) == 1:
-                    return pd.read_csv(
-                        io.BytesIO(izf.read(inner_csv[0])),
-                        encoding="utf-8-sig",
-                    )
-    raise FileNotFoundError(
-        f"No CSV (matching {needles!r}) found inside {zip_path.name}"
-    )
+def _read_csv(path: Path) -> pd.DataFrame:
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Raw CSV not found: {path}. "
+            f"Extract it from the zip in data/raw/ first "
+            f"(expected file: {path.name})."
+        )
+    return pd.read_csv(path, encoding="utf-8-sig")
 
 
 def _require_columns(df: pd.DataFrame, expected: list[str], source: str) -> None:
@@ -144,21 +114,14 @@ def map_to_text_label(
 
 
 def load_bttc(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
-    """BTTC: columns Text/Text_Clean/Label/Source/Annotation_Process."""
-    zip_path = _find_zip(raw_dir, "bttc")
-    df = _read_csv_from_zip(zip_path, "bttc")
+    """BTTC: data/raw/bttc.csv, columns Text/Text_Clean/Label/Source/..."""
+    df = _read_csv(raw_dir / BTTC_CSV.name)
     return map_to_text_label(df, "Text", "Label", BTTC_LABEL_MAP, "BTTC")
 
 
 def load_banglabarta(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
-    """BanglaBarta: columns label/text (nested zip in the raw zip)."""
-    # Raw filename inspected on disk spells it "Bangalabarta ...";
-    # accept the "BanglaBarta" spelling too if the file is renamed.
-    try:
-        zip_path = _find_zip(raw_dir, "bangalabarta")
-    except FileNotFoundError:
-        zip_path = _find_zip(raw_dir, "banglabarta")
-    df = _read_csv_from_zip(zip_path)
+    """BanglaBarta: data/raw/banglabarta.csv, columns label/text."""
+    df = _read_csv(raw_dir / BANGLABARTA_CSV.name)
     return map_to_text_label(
         df, "text", "label", BANGLABARTA_LABEL_MAP, "BanglaBarta"
     )

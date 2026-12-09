@@ -5,7 +5,8 @@
 
 ## 1. BTTC — Bangla Tri-class Text Corpus
 
-- **Raw file (local):** `data/raw/BTTC - A Bangla Tri-class Text Corpus for Spam, Ha.zip`
+- **Raw file (local):** `data/raw/bttc.csv` (extracted from
+  `data/raw/BTTC - A Bangla Tri-class Text Corpus for Spam, Ha.zip`)
 - **Source URL:** TODO — fill koren (Mendeley Data page)
 - **DOI / citation:** TODO — fill koren
 - **Licence:** TODO — fill koren (zip er vitore `Readme.txt` ache, sekhan theke dekhe confirm kore likhen)
@@ -21,8 +22,9 @@
 
 ## 2. BanglaBarta
 
-- **Raw file (local):** `data/raw/Bangalabarta  A Spam  Smishing SMS Dataset Bangla.zip`
-  (zip er moddhe arekta zip, tar moddhe CSV)
+- **Raw file (local):** `data/raw/banglabarta.csv` (extracted from
+  `data/raw/Bangalabarta  A Spam  Smishing SMS Dataset Bangla.zip`;
+  zip er moddhe arekta zip, tar moddhe CSV chilo)
 - **Source URL:** TODO — fill koren (Mendeley Data page)
 - **DOI / citation:** TODO — fill koren
 - **Licence:** TODO — fill koren (ei zip e alada Readme/licence file paoa jay nai)
