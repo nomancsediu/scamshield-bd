@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: scamshield-bd:latest
+    container_name: scamshield
+    ports:
+      - "8000:8000"
+    volumes:
+      # Model file host theke read-only mount, tai model bodlale
+      # image abar build korte hobe na
+      - ./models:/app/models:ro
+    restart: unless-stopped

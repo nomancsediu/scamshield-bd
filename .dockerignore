@@ -1,0 +1,22 @@
+# Git ar editor
+.git
+.gitignore
+.claude
+docs
+
+# Local environment
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+
+# Data ar notebook server e lagbe na
+data
+notebooks
+tests
+reports
+
+# Docker file nijei
+Dockerfile
+.dockerignore
+docker-compose.yml
