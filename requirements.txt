@@ -1,0 +1,14 @@
+# ScamShield BD — dependencies (from tech stack in README.md and proposal)
+pandas
+numpy
+scikit-learn
+lightgbm
+matplotlib
+seaborn
+shap
+lime
+fastapi
+uvicorn
+pydantic
+joblib
+jupyter
