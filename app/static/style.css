@@ -1,0 +1,87 @@
+body {
+  font-family: sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 24px 16px;
+}
+
+.card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.subtitle {
+  color: #555555;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6px;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+button {
+  margin-top: 12px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1769aa;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9db8cc;
+  cursor: wait;
+}
+
+.error {
+  color: #b00020;
+}
+
+.confidence-bar {
+  height: 12px;
+  background: #e3e8ee;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#confidenceFill {
+  height: 100%;
+  width: 0;
+  background: #1769aa;
+}
+
+.prob-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+mark {
+  background: #ffe08a;
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+
+.safety-tip {
+  background: #fff1f1;
+  border: 1px solid #d32f2f;
+  color: #7f0000;
+  padding: 10px;
+  border-radius: 8px;
+}

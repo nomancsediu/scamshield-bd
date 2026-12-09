@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScamShield BD</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>ScamShield BD</h1>
+    <p class="subtitle">Bangla SMS ta ekhene paste korun. Model bolbe message ta
+       Scam, Promotional, naki Normal — ar kon word gula dekhe bollo.</p>
+
+    <label for="message">SMS message</label>
+    <textarea id="message" rows="5"
+      placeholder="Example: অভিনন্দন... টাকা বোনাস পেতে কল করুন"></textarea>
+
+    <button id="checkBtn" type="button">Check korun</button>
+
+    <p id="error" class="error" hidden></p>
+
+    <section id="result" hidden>
+      <h2 id="resultLabel"></h2>
+
+      <div class="confidence-bar">
+        <div id="confidenceFill"></div>
+      </div>
+      <p id="confidenceText"></p>
+
+      <div id="probabilities"></div>
+
+      <h3>Model kon word gula dekhe bollo</h3>
+      <p id="highlighted"></p>
+      <ul id="topWords"></ul>
+
+      <p id="safetyTip" class="safety-tip" hidden></p>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

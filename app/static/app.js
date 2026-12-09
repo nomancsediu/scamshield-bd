@@ -1,0 +1,131 @@
+// ScamShield BD frontend.
+// User er text sobsomoy textContent diye bosano hoy.
+// Raw user input HTML hishebe bosano hoy na (safety er jonno).
+
+const messageInput = document.getElementById("message");
+const checkBtn = document.getElementById("checkBtn");
+const errorBox = document.getElementById("error");
+const resultBox = document.getElementById("result");
+const resultLabel = document.getElementById("resultLabel");
+const confidenceFill = document.getElementById("confidenceFill");
+const confidenceText = document.getElementById("confidenceText");
+const probabilitiesBox = document.getElementById("probabilities");
+const highlightedBox = document.getElementById("highlighted");
+const topWordsList = document.getElementById("topWords");
+const safetyTip = document.getElementById("safetyTip");
+
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.hidden = false;
+}
+
+function hideError() {
+  errorBox.textContent = "";
+  errorBox.hidden = true;
+}
+
+// User er message theke highlighted word gula alada kore bosai.
+// Token gula textContent diye bosano hoy, tai <script> likhleo
+// seta text hishebei dekhabe, code hishebe cholbe na.
+function showHighlighted(text, topWords) {
+  highlightedBox.textContent = "";
+
+  const highlightedWords = new Set(
+    topWords.filter((item) => item.weight > 0).map((item) => item.word)
+  );
+
+  const parts = text.split(/(\s+)/);
+  for (const part of parts) {
+    if (!part) continue;
+    if (part.trim() && highlightedWords.has(part)) {
+      const mark = document.createElement("mark");
+      mark.textContent = part;
+      highlightedBox.appendChild(mark);
+    } else {
+      highlightedBox.appendChild(document.createTextNode(part));
+    }
+  }
+}
+
+function showProbabilities(probabilities) {
+  probabilitiesBox.textContent = "";
+
+  for (const [label, value] of Object.entries(probabilities)) {
+    const row = document.createElement("div");
+    row.className = "prob-row";
+
+    const name = document.createElement("span");
+    name.textContent = label;
+
+    const percent = document.createElement("span");
+    percent.textContent = (value * 100).toFixed(1) + "%";
+
+    row.appendChild(name);
+    row.appendChild(percent);
+    probabilitiesBox.appendChild(row);
+  }
+}
+
+function showTopWords(topWords) {
+  topWordsList.textContent = "";
+
+  for (const item of topWords) {
+    const li = document.createElement("li");
+    li.textContent = item.word + ": " + item.weight.toFixed(3);
+    topWordsList.appendChild(li);
+  }
+}
+
+async function checkMessage() {
+  const text = messageInput.value;
+
+  if (!text.trim()) {
+    showError("Age message likhen.");
+    return;
+  }
+
+  hideError();
+  checkBtn.disabled = true;
+  checkBtn.textContent = "Check hocche...";
+
+  try {
+    const response = await fetch("/api/explain", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text }),
+    });
+
+    if (!response.ok) {
+      showError("Server theke vul asche (" + response.status + ").");
+      return;
+    }
+
+    const data = await response.json();
+
+    resultLabel.textContent = data.label;
+    confidenceText.textContent =
+      "Confidence: " + (data.confidence * 100).toFixed(1) + "%";
+    confidenceFill.style.width = Math.round(data.confidence * 100) + "%";
+
+    showProbabilities(data.probabilities);
+    showHighlighted(text, data.top_words);
+    showTopWords(data.top_words);
+
+    if (data.safety_tip) {
+      safetyTip.textContent = data.safety_tip;
+      safetyTip.hidden = false;
+    } else {
+      safetyTip.textContent = "";
+      safetyTip.hidden = true;
+    }
+
+    resultBox.hidden = false;
+  } catch (error) {
+    showError("Server er sathe connect kora jay nai.");
+  } finally {
+    checkBtn.disabled = false;
+    checkBtn.textContent = "Check korun";
+  }
+}
+
+checkBtn.addEventListener("click", checkMessage);
