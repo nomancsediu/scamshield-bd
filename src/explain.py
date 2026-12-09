@@ -73,7 +73,7 @@ def explain_text(text: str, pipeline, num_features: int = 10) -> dict:
         text,
         lambda texts: aligned_proba(pipeline, texts),
         num_features=num_features,
-        num_samples=1000,
+        num_samples=5000,
         top_labels=1,
     )
 
@@ -103,7 +103,7 @@ def save_lime_plot(text: str, pipeline, path: Path) -> None:
         text,
         lambda texts: aligned_proba(pipeline, texts),
         num_features=10,
-        num_samples=1000,
+        num_samples=5000,
         top_labels=1,
     )
 

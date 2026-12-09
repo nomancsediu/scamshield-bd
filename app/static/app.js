@@ -76,10 +76,18 @@ function showProbabilities(probabilities) {
     const name = document.createElement("span");
     name.textContent = label;
 
+    const track = document.createElement("span");
+    track.className = "prob-track";
+    const fill = document.createElement("span");
+    fill.className = "prob-fill";
+    fill.style.width = Math.round(value * 100) + "%";
+    track.appendChild(fill);
+
     const percent = document.createElement("span");
     percent.textContent = (value * 100).toFixed(1) + "%";
 
     row.appendChild(name);
+    row.appendChild(track);
     row.appendChild(percent);
     probabilitiesBox.appendChild(row);
   }
@@ -90,7 +98,10 @@ function showTopWords(topWords) {
 
   for (const item of topWords) {
     const li = document.createElement("li");
-    li.textContent = item.word + ": " + item.weight.toFixed(3);
+    li.className = item.weight >= 0 ? "positive" : "negative";
+    const sign = item.weight >= 0 ? "+" : "";
+    li.textContent =
+      item.word + "  " + sign + item.weight.toFixed(3);
     topWordsList.appendChild(li);
   }
 }
@@ -99,13 +110,13 @@ async function checkMessage() {
   const text = messageInput.value;
 
   if (!text.trim()) {
-    showError("Age message likhen.");
+    showError("Please write a message first.");
     return;
   }
 
   hideError();
   checkBtn.disabled = true;
-  checkBtn.textContent = "Check hocche...";
+  checkBtn.textContent = "Checking...";
 
   try {
     const response = await fetch("/api/explain", {
@@ -115,7 +126,7 @@ async function checkMessage() {
     });
 
     if (!response.ok) {
-      showError("Server theke vul asche (" + response.status + ").");
+      showError("Server error (" + response.status + ").");
       return;
     }
 
@@ -142,10 +153,10 @@ async function checkMessage() {
 
     resultBox.hidden = false;
   } catch (error) {
-    showError("Server er sathe connect kora jay nai.");
+    showError("Could not connect to the server.");
   } finally {
     checkBtn.disabled = false;
-    checkBtn.textContent = "Check korun";
+    checkBtn.textContent = "Check";
   }
 }
 

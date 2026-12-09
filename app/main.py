@@ -30,8 +30,8 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 LABEL_ORDER = ["Normal", "Promotional", "Scam"]
 
 SCAM_SAFETY_TIP = (
-    "সতর্কতা: OTP, PIN বা পাসওয়ার্ড কারো সাথে শেয়ার করবেন না। "
-    "সন্দেহজনক নম্বরে কল করবেন না এবং টাকা পাঠাবেন না।"
+    "Warning: Never share your OTP, PIN, or password with anyone. "
+    "Do not call suspicious numbers or send money."
 )
 
 if not MODEL_PATH.is_file():
